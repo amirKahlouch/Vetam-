@@ -1,18 +1,101 @@
-<section id="products">
-  <h2>Nos Produits</h2>
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>VETAM | Leader en Nutrition Animale Depuis 1995</title>
 
-  <div class="product-card">
-    <h3>CMV Premixes Poultry</h3>
-    <p>Solutions nutritionnelles pour volailles.</p>
-  </div>
+<style>
+body{
+margin:0;
+font-family:Arial,sans-serif;
+background:#f8fafc;
+color:#222;
+}
 
-  <div class="product-card">
-    <h3>CMV Premixes Ruminants</h3>
-    <p>Formulations pour bovins et ovins.</p>
-  </div>
+header{
+background:#0e8ccf;
+padding:15px 40px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
 
-  <div class="product-card">
-    <h3>CMV Premixes Aquaculture</h3>
-    <p>Nutrition spécialisée pour poissons.</p>
-  </div>
-</section>
+header img{
+height:70px;
+}
+
+nav a{
+color:white;
+text-decoration:none;
+margin:0 15px;
+font-weight:bold;
+}
+
+.hero{
+background:#0e8ccf;
+color:white;
+text-align:center;
+padding:100px 20px;
+}
+
+.hero h1{
+font-size:55px;
+}
+
+.hero p{
+font-size:20px;
+max-width:900px;
+margin:auto;
+}
+
+.section{
+padding:80px 10%;
+}
+
+.title{
+text-align:center;
+font-size:40px;
+margin-bottom:50px;
+}
+
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+gap:25px;
+}
+
+.card{
+background:white;
+padding:30px;
+border-radius:20px;
+box-shadow:0 10px 20px rgba(0,0,0,.08);
+}
+
+footer{
+background:#0e8ccf;
+color:white;
+padding:50px;
+text-align:center;
+}
+</style>
+</head>
+
+<body>
+
+<header>
+
+<img src="logo.png" alt="VETAM">
+
+<nav>
+<a href="#about">About</a>
+<a href="#services">Services</a>
+<a href="#products">Produits</a>
+<a href="#contact">Contact</a>
+</nav>
+
+</header>
+
+<section class="hero">
+
+<h1>Leader en Nutrition
