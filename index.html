@@ -7,262 +7,283 @@
 
 <style>
 *{
-margin:0;
-padding:0;
-box-sizing:border-box;
-font-family:'Segoe UI',sans-serif;
+ margin:0;
+ padding:0;
+ box-sizing:border-box;
+ font-family:'Segoe UI',sans-serif;
 }
 
 html{
-scroll-behavior:smooth;
+ scroll-behavior:smooth;
 }
 
 body{
-background:linear-gradient(rgba(248,250,252,.82),rgba(248,250,252,.82)),url("background") center/cover fixed;
-color:#1e293b;
-line-height:1.6;
+ background:#f8fafc;
+ color:#1e293b;
+ line-height:1.6;
 }
 
 header{
-position:relative;
-width:100%;
-background:#fff;
-padding:10px 8%;
-display:flex;
-justify-content:space-between;
-align-items:center;
-box-shadow:0 2px 15px rgba(0,0,0,.08);
-z-index:10;
+ position:relative;
+ width:100%;
+ background:#fff;
+ padding:10px 8%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ box-shadow:0 2px 15px rgba(0,0,0,.08);
+ z-index:10;
 }
 
 .logo img{
-height:90px;
-width:auto;
-display:block;
+ height:90px;
+ width:auto;
+ display:block;
 }
 
 nav{
-display:flex;
-align-items:center;
+ display:flex;
+ align-items:center;
 }
 
 nav a{
-color:#334155;
-text-decoration:none;
-margin-left:25px;
-font-weight:700;
+ color:#334155;
+ text-decoration:none;
+ margin-left:25px;
+ font-weight:700;
 }
 
-.slider{
-width:100%;
-height:500px;
-overflow:hidden;
-background:#e2e8f0;
+.hero{
+ height:70vh;
+ background:
+ linear-gradient(
+ rgba(0,0,0,.55),
+ rgba(0,0,0,.55)
+ ),
+ url("background.jpg");
+ background-size:cover;
+ background-position:center;
+ display:flex;
+ justify-content:center;
+ align-items:center;
+ flex-direction:column;
+ text-align:center;
+ color:white;
+ padding:30px 20px;
 }
 
-.slider img{
-width:100%;
-height:100%;
-object-fit:cover;
-display:block;
+.hero h1{
+ font-size:clamp(2.2rem,5vw,4rem);
+ line-height:1.2;
+ margin-bottom:20px;
 }
 
-.hero-text{
-background:#fff;
-text-align:center;
-padding:55px 20px 65px;
+.hero h1 span{
+ display:block;
+ color:#7dd3fc;
+ margin-top:8px;
 }
 
-.hero-text h1{
-font-size:clamp(2.2rem,5vw,4rem);
-line-height:1.2;
-margin-bottom:20px;
-color:#1e293b;
-}
-
-.hero-text h1 span{
-display:block;
-color:#0284c7;
-margin-top:8px;
-}
-
-.hero-text p{
-max-width:900px;
-margin:0 auto;
-font-size:1.2rem;
-color:#475569;
+.hero p{
+ max-width:900px;
+ font-size:1.2rem;
 }
 
 .btn{
-display:inline-block;
-margin-top:25px;
-padding:15px 35px;
-border-radius:50px;
-background:#0284c7;
-color:white;
-font-weight:bold;
-text-decoration:none;
-transition:.3s;
+ display:inline-block;
+ margin-top:25px;
+ padding:15px 35px;
+ border-radius:50px;
+ background:#0284c7;
+ color:white;
+ font-weight:bold;
+ text-decoration:none;
+ transition:.3s;
 }
 
 .btn:hover{
-background:#0f172a;
+ background:#0f172a;
+}
+
+.gallery{
+ display:flex;
+ justify-content:center;
+ gap:30px;
+ padding:60px 20px;
+ flex-wrap:wrap;
+}
+
+.gallery-card{
+ width:320px;
+ background:white;
+ border-radius:16px;
+ overflow:hidden;
+ box-shadow:0 8px 25px rgba(0,0,0,.1);
+}
+
+.gallery-card img{
+ width:100%;
+ height:220px;
+ object-fit:cover;
+ display:block;
+}
+
+.gallery-card h3{
+ padding:18px 20px;
+ color:#0284c7;
+ font-size:1.3rem;
 }
 
 .section{
-padding:60px 8%;
+ padding:60px 8%;
 }
 
 .section-title{
-text-align:center;
-font-size:2.5rem;
-margin-bottom:50px;
+ text-align:center;
+ font-size:2.5rem;
+ margin-bottom:50px;
 }
 
 .section-title::after{
-content:"";
-display:block;
-width:80px;
-height:4px;
-background:#0ea5e9;
-margin:15px auto;
-border-radius:10px;
+ content:"";
+ display:block;
+ width:80px;
+ height:4px;
+ background:#0ea5e9;
+ margin:15px auto;
+ border-radius:10px;
 }
 
 .grid{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-gap:25px;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:25px;
 }
 
 .card{
-background:white;
-padding:30px;
-border-radius:20px;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
-transition:.3s;
+ background:white;
+ padding:30px;
+ border-radius:20px;
+ box-shadow:0 10px 25px rgba(0,0,0,.08);
+ transition:.3s;
 }
 
 .card:hover{
-transform:translateY(-8px);
+ transform:translateY(-8px);
 }
 
 .card h3{
-color:#0284c7;
-font-size:1.6rem;
-margin-bottom:20px;
+ color:#0284c7;
+ font-size:1.6rem;
+ margin-bottom:20px;
 }
 
 .card p{
-font-size:1rem;
-line-height:1.8;
-color:#475569;
+ font-size:1rem;
+ line-height:1.8;
+ color:#475569;
 }
 
 .stats{
-display:grid;
-grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
-gap:20px;
-padding:0 8%;
-margin-top:25px;
-position:relative;
-z-index:1;
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:20px;
+ padding:0 8%;
+ margin-top:25px;
+ position:relative;
+ z-index:1;
 }
 
 .stat{
-background:white;
-padding:25px;
-border-radius:20px;
-text-align:center;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
+ background:white;
+ padding:25px;
+ border-radius:20px;
+ text-align:center;
+ box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 .stat h3{
-font-size:2rem;
-color:#0ea5e9;
+ font-size:2rem;
+ color:#0ea5e9;
 }
 
 .contact{
-background:white;
-padding:35px;
-border-radius:20px;
-max-width:900px;
-margin:auto;
-box-shadow:0 10px 25px rgba(0,0,0,.08);
+ background:white;
+ padding:35px;
+ border-radius:20px;
+ max-width:900px;
+ margin:auto;
+ box-shadow:0 10px 25px rgba(0,0,0,.08);
 }
 
 footer{
-background:#0f172a;
-color:white;
-text-align:center;
-padding:50px 20px;
+ background:#0f172a;
+ color:white;
+ text-align:center;
+ padding:50px 20px;
 }
 
 .whatsapp{
-position:fixed;
-bottom:25px;
-right:25px;
-width:65px;
-height:65px;
-background:#25D366;
-border-radius:50%;
-display:flex;
-align-items:center;
-justify-content:center;
-font-size:28px;
-text-decoration:none;
-color:white;
-box-shadow:0 8px 25px rgba(0,0,0,.25);
-z-index:9999;
+ position:fixed;
+ bottom:25px;
+ right:25px;
+ width:65px;
+ height:65px;
+ background:#25D366;
+ border-radius:50%;
+ display:flex;
+ align-items:center;
+ justify-content:center;
+ font-size:28px;
+ text-decoration:none;
+ color:white;
+ box-shadow:0 8px 25px rgba(0,0,0,.25);
+ z-index:9999;
 }
 
 @media(max-width:768px){
-header{
-flex-direction:column;
-gap:10px;
-padding:10px 20px;
-}
+ header{
+  flex-direction:column;
+  gap:10px;
+  padding:10px 20px;
+ }
 
-.logo img{
-height:65px;
-}
+ .logo img{
+  height:65px;
+ }
 
-nav{
-flex-wrap:wrap;
-justify-content:center;
-gap:8px;
-}
+ nav{
+  flex-wrap:wrap;
+  justify-content:center;
+  gap:8px;
+ }
 
-nav a{
-margin-left:0;
-padding:5px 8px;
-font-size:.9rem;
-}
+ nav a{
+  margin-left:0;
+  padding:5px 8px;
+  font-size:.9rem;
+ }
 
-.slider{
-height: min(60vw, 360px);
-min-height:220px;
-}
+ .hero{
+  min-height:70vh;
+  height:auto;
+ }
 
-.hero-text{
-padding:40px 20px 50px;
-}
+ .hero h1{
+  font-size:2.2rem;
+ }
 
-.hero-text h1{
-font-size:2.2rem;
-}
+ .hero p{
+  font-size:1rem;
+ }
 
-.hero-text p{
-font-size:1rem;
-}
+ .section{
+  padding:60px 20px;
+ }
 
-.section{
-padding:60px 20px;
-}
-
-.stats{
-padding:0 20px;
-}
+ .stats{
+  padding:0 20px;
+ }
 }
 </style>
 </head>
@@ -281,14 +302,25 @@ padding:0 20px;
 </nav>
 </header>
 
-<section class="slider" aria-label="Galerie photos VETAM">
-<img id="slide" src="hero1.jpg.jpg" alt="VETAM - nutrition animale">
-</section>
-
-<section class="hero-text">
+<section class="hero">
 <h1>Leader en Nutrition Animale <span>Depuis 1995</span></h1>
 <p>Solutions nutritionnelles innovantes, prémixes CMV de haute qualité et assistance technique spécialisée.</p>
 <a href="#contact" class="btn">Nous Contacter</a>
+</section>
+
+<section class="gallery">
+<div class="gallery-card">
+<img src="poultry.jpg" alt="Poultry">
+<h3>Poultry</h3>
+</div>
+<div class="gallery-card">
+<img src="ruminants.jpg" alt="Ruminants">
+<h3>Ruminants</h3>
+</div>
+<div class="gallery-card">
+<img src="aquaculture.jpg" alt="Aquaculture">
+<h3>Aquaculture</h3>
+</div>
 </section>
 
 <div class="stats">
@@ -373,21 +405,6 @@ padding:0 20px;
 </footer>
 
 <a class="whatsapp" href="https://wa.me/21344765858" aria-label="WhatsApp">💬</a>
-
-<script>
-const images = [
-  'hero1.jpg.jpg',
-  'hero2.jpg.jpg',
-  'hero3.jpg.jpg'
-];
-
-let current = 0;
-
-setInterval(() => {
-  current = (current + 1) % images.length;
-  document.getElementById('slide').src = images[current];
-}, 4000);
-</script>
 
 </body>
 </html>
