@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لوحة التحكم - VETAM</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    :root {
+      --bg: #f4f6f8;
+      --card: #ffffff;
+      --primary: #166534;
+      --primary-hover: #14532d;
+      --text: #1f2937;
+      --muted: #6b7280;
+      --border: #e5e7eb;
+    }
+    * { box-sizing: border-box; font-family: system-ui, -apple-system, sans-serif; }
+    body { margin: 0; background: var(--bg); color: var(--text); }
+    .container { max-width: 1100px; margin: 24px auto; padding: 0 16px; }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      margin-bottom: 20px;
+      box-shadow: 0 1px 3px rgba(0,0,0,0.05);
+    }
+    h1, h2, h3 { margin-top: 0; }
+    .topbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+    .grid-2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    label { display: block; font-size: 14px; font-weight: 600; margin-bottom: 6px; }
+    input, select, textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      font-size: 14px;
+      margin-bottom: 12px;
+    }
+    button {
+      background: var(--primary);
+      color: #fff;
+      border: none;
+      padding: 10px 16px;
+      border-radius: 8px;
+      cursor: pointer;
+      font-weight: 600;
+      font-size: 14px;
+    }
+    button:hover { background: var(--primary-hover); }
+    button.secondary { background: #374151; }
+    button.secondary:hover { background: #1f2937; }
+    table { width: 100%; border-collapse: collapse; font-size: 14px; }
+    th, td { border-bottom: 1px solid var(--border); padding: 10px; text-align: right; }
+    th { background: #f9fafb; font-weight: 700; }
+    .thumb { width: 56px; height: 56px; object-fit: cover; border-radius: 8px; border: 1px solid var(--border); }
+    .hidden { display: none; }
+    .msg { font-size: 13px; margin-top: 8px; color: var(--primary); font-weight: 600; }
+    .err { color: #b91c1c; }
+    .table-wrap { overflow-x: auto; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- شاشة تسجيل الدخول -->
+    <div id="login-section" class="card" style="max-width: 420px; margin: 60px auto;">
+      <h2>تسجيل دخول المدير</h2>
+      <p style="color: var(--muted); font-size: 14px;">أدخل بيانات حسابك في Supabase للوصول إلى لوحة التحكم.</p>
+      <form id="login-form">
+        <label for="email">البريد الإلكتروني</label>
+        <input type="email" id="email" required placeholder="admin@example.com" />
+
+        <label for="password">كلمة المرور</label>
+        <input type="password" id="password" required placeholder="••••••••" />
+
+        <button type="submit" style="width: 100%;">دخول</button>
+        <div id="login-error" class="msg err"></div>
+      </form>
+    </div>
+
+    <!-- لوحة التحكم الرئيسية -->
+    <div id="dashboard-section" class="hidden">
+      <div class="card topbar">
+        <div>
+          <h1>لوحة تحكم المتجر</h1>
+          <span id="admin-email" style="color: var(--muted); font-size: 13px;"></span>
+        </div>
+        <button id="logout-btn" class="secondary">تسجيل الخروج</button>
+      </div>
+
+      <!-- إضافة منتج جديد ورفع صورته -->
+      <div class="card">
+        <h2>إضافة منتج جديد ورفع الصورة</h2>
+        <form id="add-product-form">
+          <div class="grid-2">
+            <div>
+              <label for="name_ar">اسم المنتج (بالعربية)</label>
+              <input type="text" id="name_ar" required placeholder="مثال: مكمل غذائي للدواجن" />
+            </div>
+            <div>
+              <label for="name_fr">اسم المنتج (بالفرنسية)</label>
+              <input type="text" id="name_fr" required placeholder="Ex: Complément alimentaire volaille" />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="price">السعر (د.ج)</label>
+              <input type="number" id="price" step="0.01" required placeholder="2500" />
+            </div>
+            <div>
+              <label for="image_file">صورة المنتج (تُرفع إلى Storage)</label>
+              <input type="file" id="image_file" accept="image/*" required />
+            </div>
+          </div>
+
+          <div class="grid-2">
+            <div>
+              <label for="description_ar">الوصف (بالعربية)</label>
+              <textarea id="description_ar" rows="2"></textarea>
+            </div>
+            <div>
+              <label for="description_fr">الوصف (بالفرنسية)</label>
+              <textarea id="description_fr" rows="2"></textarea>
+            </div>
+          </div>
+
+          <button type="submit">حفظ المنتج ورفع الصورة</button>
+          <div id="product-msg" class="msg"></div>
+        </form>
+      </div>
+
+      <!-- قائمة المنتجات وتغيير صورها -->
+      <div class="card">
+        <h2>المنتجات وتغيير الصور</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الصورة</th>
+                <th>الاسم (عربي / فرنسي)</th>
+                <th>السعر</th>
+                <th>تغيير الصورة</th>
+              </tr>
+            </thead>
+            <tbody id="products-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- طلبات الدفع عند الاستلام COD -->
+      <div class="card">
+        <h2>طلبات الدفع عند الاستلام (COD)</h2>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>الزبون</th>
+                <th>الهاتف</th>
+                <th>الولاية</th>
+                <th>المنتج</th>
+                <th>الكمية</th>
+                <th>الحالة</th>
+              </tr>
+            </thead>
+            <tbody id="orders-tbody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // استبدل القيم التالية ببيانات مشروعك من Supabase -> Project Settings -> API
+    const SUPABASE_URL = "https://YOUR_PROJECT_REF.supabase.co";
+    const SUPABASE_ANON_KEY = "YOUR_SUPABASE_ANON_PUBLIC_KEY";
+    const BUCKET_NAME = "product-images";
+
+    const sb = window.supabase.createClient(SUPABASE_URL, SUPABASE_ANON_KEY);
+
+    const loginSection = document.getElementById("login-section");
+    const dashboardSection = document.getElementById("dashboard-section");
+    const loginForm = document.getElementById("login-form");
+    const loginError = document.getElementById("login-error");
+    const adminEmailEl = document.getElementById("admin-email");
+    const logoutBtn = document.getElementById("logout-btn");
+
+    const addProductForm = document.getElementById("add-product-form");
+    const productMsg = document.getElementById("product-msg");
+    const productsTbody = document.getElementById("products-tbody");
+    const ordersTbody = document.getElementById("orders-tbody");
+
+    // التحقق من حالة الجلسة عند التحميل
+    async function checkSession() {
+      const { data: { session } } = await sb.auth.getSession();
+      if (session) {
+        showDashboard(session.user.email);
+      } else {
+        showLogin();
+      }
+    }
+
+    function showLogin() {
+      loginSection.classList.remove("hidden");
+      dashboardSection.classList.add("hidden");
+    }
+
+    async function showDashboard(email) {
+      loginSection.classList.add("hidden");
+      dashboardSection.classList.remove("hidden");
+      adminEmailEl.textContent = `مسجل الدخول كـ: ${email}`;
+      await Promise.all([loadProducts(), loadOrders()]);
+    }
+
+    // تسجيل الدخول
+    loginForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      loginError.textContent = "";
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { data, error } = await sb.auth.signInWithPassword({ email, password });
+      if (error) {
+        loginError.textContent = "بيانات الدخول غير صحيحة: " + error.message;
+        return;
+      }
+      showDashboard(data.user.email);
+    });
+
+    // تسجيل الخروج
+    logoutBtn.addEventListener("click", async () => {
+      await sb.auth.signOut();
+      showLogin();
+    });
+
+    // دالة مساعدة لرفع صورة وإرجاع الرابط العام
+    async function uploadProductImage(file) {
+      const ext = file.name.split(".").pop();
+      const fileName = `${Date.now()}_${Math.random().toString(36).slice(2, 8)}.${ext}`;
+
+      const { error: uploadError } = await sb.storage
+        .from(BUCKET_NAME)
+        .upload(fileName, file, { cacheControl: "3600", upsert: false });
+
+      if (uploadError) throw uploadError;
+
+      const { data } = sb.storage.from(BUCKET_NAME).getPublicUrl(fileName);
+      return data.publicUrl;
+    }
+
+    // إضافة منتج جديد
+    addProductForm.addEventListener("submit", async (e) => {
+      e.preventDefault();
+      productMsg.classList.remove("err");
+      productMsg.textContent = "جاري رفع الصورة وحفظ المنتج...";
+
+      try {
+        const fileInput = document.getElementById("image_file");
+        const file = fileInput.files[0];
+        if (!file) throw new Error("يرجى اختيار صورة");
+
+        const imageUrl = await uploadProductImage(file);
+
+        const payload = {
+          name_ar: document.getElementById("name_ar").value.trim(),
+          name_fr: document.getElementById("name_fr").value.trim(),
+          price: Number(document.getElementById("price").value),
+          description_ar: document.getElementById("description_ar").value.trim(),
+          description_fr: document.getElementById("description_fr").value.trim(),
+          image_url: imageUrl
+        };
+
+        const { error } = await sb.from("products").insert([payload]);
+        if (error) throw error;
+
+        addProductForm.reset();
+        productMsg.textContent = "تمت إضافة المنتج وتحديث الصورة بنجاح.";
+        await loadProducts();
+      } catch (err) {
+        productMsg.classList.add("err");
+        productMsg.textContent = "حدث خطأ: " + err.message;
+      }
+    });
+
+    // جلب المنتجات وعرضها مع إمكانية تغيير الصورة لأي منتج
+    async function loadProducts() {
+      const { data: products, error } = await sb
+        .from("products")
+        .select("*")
+        .order("id", { ascending: false });
+
+      if (error) {
+        productsTbody.innerHTML = `<tr><td colspan="4">تعذر تحميل المنتجات: ${error.message}</td></tr>`;
+        return;
+      }
+
+      if (!products || products.length === 0) {
+        productsTbody.innerHTML = `<tr><td colspan="4">لا توجد منتجات بعد.</td></tr>`;
+        return;
+      }
+
+      productsTbody.innerHTML = products.map((p) => `
+        <tr>
+          <td><img class="thumb" src="${p.image_url || ""}" alt="${p.name_ar || ""}" /></td>
+          <td>
+            <div><strong>${p.name_ar || ""}</strong></div>
+            <div style="color: var(--muted); font-size: 12px;">${p.name_fr || ""}</div>
+          </td>
+          <td>${p.price ?? ""} د.ج</td>
+          <td>
+            <input type="file" accept="image/*" onchange="replaceProductImage(${p.id}, this)" style="margin-bottom: 0; max-width: 220px;" />
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    // تغيير صورة منتج موجود (مفيد لاستبدال الصور القديمة أو غير المناسبة)
+    window.replaceProductImage = async function (productId, inputEl) {
+      const file = inputEl.files[0];
+      if (!file) return;
+
+      try {
+        inputEl.disabled = true;
+        const newUrl = await uploadProductImage(file);
+        const { error } = await sb
+          .from("products")
+          .update({ image_url: newUrl })
+          .eq("id", productId);
+
+        if (error) throw error;
+        await loadProducts();
+      } catch (err) {
+        alert("فشل تغيير الصورة: " + err.message);
+      } finally {
+        inputEl.disabled = false;
+      }
+    };
+
+    // جلب طلبات الدفع عند الاستلام وتحديث حالتها
+    async function loadOrders() {
+      const { data: orders, error } = await sb
+        .from("orders")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) {
+        ordersTbody.innerHTML = `<tr><td colspan="6">تعذر تحميل الطلبات: ${error.message}</td></tr>`;
+        return;
+      }
+
+      if (!orders || orders.length === 0) {
+        ordersTbody.innerHTML = `<tr><td colspan="6">لا توجد طلبات حتى الآن.</td></tr>`;
+        return;
+      }
+
+      const statuses = ["قيد المراجعة", "مؤكد", "تم التوصيل", "ملغى"];
+
+      ordersTbody.innerHTML = orders.map((o) => `
+        <tr>
+          <td>${o.customer_name || ""}</td>
+          <td dir="ltr">${o.phone || ""}</td>
+          <td>${o.wilaya || ""}</td>
+          <td>${o.product_name || ""}</td>
+          <td>${o.quantity || 1}</td>
+          <td>
+            <select onchange="updateOrderStatus(${o.id}, this.value)" style="margin-bottom: 0; min-width: 140px;">
+              ${statuses.map((st) => `
+                <option value="${st}" ${o.status === st ? "selected" : ""}>${st}</option>
+              `).join("")}
+            </select>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    window.updateOrderStatus = async function (orderId, newStatus) {
+      const { error } = await sb
+        .from("orders")
+        .update({ status: newStatus })
+        .eq("id", orderId);
+
+      if (error) {
+        alert("تعذر تحديث حالة الطلب: " + error.message);
+      }
+    };
+
+    checkSession();
+  </script>
+</body>
+</html>
