@@ -3,7 +3,6 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-
 <title>VETAM | Leader en Nutrition Animale Depuis 1995</title>
 
 <style>
@@ -38,14 +37,15 @@ justify-content:space-between;
 align-items:center;
 }
 
-.logo{
-font-size:32px;
-font-weight:800;
-color:#0ea5e9;
-}
-
 .logo img{
 height:90px;
+width:auto;
+display:block;
+}
+
+nav{
+display:flex;
+align-items:center;
 }
 
 nav a{
@@ -53,36 +53,50 @@ color:white;
 text-decoration:none;
 margin-left:25px;
 font-weight:700;
+text-shadow:0 2px 8px rgba(0,0,0,.35);
 }
 
 .hero{
 height:100vh;
+min-height:620px;
 background:
-linear-gradient(
-rgba(0,0,0,.45),
-rgba(0,0,0,.45)
-),
-url('hero1.jpg');
-background-size:cover;
-background-position:center;
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('hero1.jpg.jpg') center/cover no-repeat;
 display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
 color:white;
 text-align:center;
+padding:140px 20px 80px;
 animation:slider 18s infinite;
+}
+
+.hero-content{
+max-width:1100px;
+width:100%;
+display:flex;
+flex-direction:column;
+align-items:center;
 }
 
 .hero h1{
 font-size:clamp(2.5rem,5vw,4.5rem);
-margin-bottom:20px;
+line-height:1.15;
+margin-bottom:30px;
+text-shadow:0 3px 12px rgba(0,0,0,.4);
+}
+
+.hero-year{
+display:block;
+font-size:clamp(3.5rem,7vw,5.5rem);
+margin-top:12px;
 }
 
 .hero p{
 max-width:900px;
-margin:auto;
 font-size:1.2rem;
+text-shadow:0 2px 8px rgba(0,0,0,.45);
 }
 
 .btn{
@@ -105,6 +119,7 @@ color:white;
 .section{
 padding:60px 8%;
 }
+
 .section-title{
 text-align:center;
 font-size:2.5rem;
@@ -157,6 +172,8 @@ grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
 gap:20px;
 padding:0 8%;
 margin-top:-40px;
+position:relative;
+z-index:10;
 }
 
 .stat{
@@ -207,47 +224,70 @@ z-index:9999;
 }
 
 @media(max-width:768px){
-
 header{
 flex-direction:column;
-gap:15px;
+gap:10px;
+padding:10px 20px;
+}
+
+.logo img{
+height:65px;
 }
 
 nav{
-display:flex;
 flex-wrap:wrap;
 justify-content:center;
+gap:10px;
+}
+
+nav a{
+margin-left:0;
+padding:5px 8px;
+font-size:.9rem;
 }
 
 .hero{
-min-height:500px;
-margin-top:0;
-padding:80px 20px 20px;
+height:100svh;
+min-height:560px;
+padding:130px 20px 50px;
+}
+
+.hero h1{
+font-size:2.2rem;
+}
+
+.hero-year{
+font-size:3.5rem;
+}
+
+.hero p{
+font-size:1rem;
 }
 
 .section{
 padding:60px 20px;
 }
 
+.stats{
+padding:0 20px;
+}
 }
 
 @keyframes slider{
 0%,30%{
 background:
 linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero1.jpg') center/cover;
+url('hero1.jpg.jpg') center/cover no-repeat;
 }
-
 35%,65%{
 background:
 linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero2.jpg') center/cover;
+url('hero2.jpg.jpg') center/cover no-repeat;
 }
-
 70%,100%{
 background:
 linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero3.jpg') center/cover;
+url('hero3.jpg.jpg') center/cover no-repeat;
 }
 }
 </style>
@@ -256,7 +296,6 @@ url('hero3.jpg') center/cover;
 <body>
 
 <header>
-
 <div class="logo">
 <img src="logo.png" alt="VETAM">
 </div>
@@ -267,261 +306,98 @@ url('hero3.jpg') center/cover;
 <a href="#products">Produits</a>
 <a href="#contact">Contact</a>
 </nav>
-
 </header>
 
 <section class="hero">
-
-<h1>Leader en Nutrition Animale Depuis 1995</h1>
-
-<p>
-Solutions nutritionnelles innovantes, prémixes CMV de haute qualité
-et assistance technique spécialisée.
-</p>
-
-<a href="#contact" class="btn">
-Nous Contacter
-</a>
-
+<div class="hero-content">
+<h1>Leader en Nutrition Animale <span class="hero-year">Depuis 1995</span></h1>
+<p>Solutions nutritionnelles innovantes, prémixes CMV de haute qualité et assistance technique spécialisée.</p>
+<a href="#contact" class="btn">Nous Contacter</a>
+</div>
 </section>
 
 <div class="stats">
-
-<div class="stat">
-<h3>1995</h3>
-<p>Fondation</p>
-</div>
-
-<div class="stat">
-<h3>30+</h3>
-<p>Ans d'expérience</p>
-</div>
-
-<div class="stat">
-<h3>4</h3>
-<p>Domaines d'expertise</p>
-</div>
-
-<div class="stat">
-<h3>100%</h3>
-<p>Qualité</p>
-</div>
-
+<div class="stat"><h3>1995</h3><p>Fondation</p></div>
+<div class="stat"><h3>30+</h3><p>Ans d'expérience</p></div>
+<div class="stat"><h3>4</h3><p>Domaines d'expertise</p></div>
+<div class="stat"><h3>100%</h3><p>Qualité</p></div>
 </div>
 
 <section id="about" class="section">
-
-<h2 class="section-title">
-À Propos de VETAM
-</h2>
+<h2 class="section-title">À Propos de VETAM</h2>
 <div class="card">
-
-<p>
-Fondée en 1995, VETAM se classe parmi les pionniers de la nutrition animale en Algérie.
-L’entreprise propose des prémixes CMV performants accompagnés d’une assistance technique professionnelle.
-</p>
-
+<p>Fondée en 1995, VETAM se classe parmi les pionniers de la nutrition animale en Algérie. L’entreprise propose des prémixes CMV performants accompagnés d’une assistance technique professionnelle.</p>
 <br>
-
-<p>
-Depuis plus de trois décennies, VETAM accompagne les éleveurs grâce à son expertise,
-son innovation et son engagement envers la qualité.
-</p>
-
+<p>Depuis plus de trois décennies, VETAM accompagne les éleveurs grâce à son expertise, son innovation et son engagement envers la qualité.</p>
 </div>
-
 </section>
 
 <section class="section">
-
-<h2 class="section-title">
-Pourquoi Choisir VETAM ?
-</h2>
-
+<h2 class="section-title">Pourquoi Choisir VETAM ?</h2>
 <div class="grid">
-
-<div class="card">
-<h3>✓ Depuis 1995</h3>
+<div class="card"><h3>✓ Depuis 1995</h3></div>
+<div class="card"><h3>✓ Expertise reconnue</h3></div>
+<div class="card"><h3>✓ Assistance technique</h3></div>
+<div class="card"><h3>✓ Produits de qualité</h3></div>
 </div>
-
-<div class="card">
-<h3>✓ Expertise reconnue</h3>
-</div>
-
-<div class="card">
-<h3>✓ Assistance technique</h3>
-</div>
-
-<div class="card">
-<h3>✓ Produits de qualité</h3>
-</div>
-
-</div>
-
 </section>
 
 <section id="services" class="section">
-
 <h2 class="section-title">Nos Services</h2>
-
 <div class="grid">
-
-<div class="card">
-<h3>🐔 Poultry</h3>
-<p>
-Solutions nutritionnelles spécialisées pour volailles,
-pondeuses et reproducteurs.
-</p>
+<div class="card"><h3>🐔 Poultry</h3><p>Solutions nutritionnelles spécialisées pour volailles, pondeuses et reproducteurs.</p></div>
+<div class="card"><h3>🐄 Ruminants</h3><p>Formulations adaptées aux bovins, ovins et caprins.</p></div>
+<div class="card"><h3>🐟 Aquaculture</h3><p>Nutrition performante pour l'aquaculture et les élevages piscicoles.</p></div>
+<div class="card"><h3>🛠 Assistance Technique</h3><p>Suivi terrain, accompagnement et support nutritionnel personnalisé.</p></div>
 </div>
-
-<div class="card">
-<h3>🐄 Ruminants</h3>
-<p>
-Formulations adaptées aux bovins,
-ovins et caprins.
-</p>
-</div>
-
-<div class="card">
-<h3>🐟 Aquaculture</h3>
-<p>
-Nutrition performante pour l'aquaculture
-et les élevages piscicoles.
-</p>
-</div>
-
-<div class="card">
-<h3>🛠 Assistance Technique</h3>
-<p>
-Suivi terrain, accompagnement et support
-nutritionnel personnalisé.
-</p>
-</div>
-
-</div>
-
 </section>
 
 <section id="products" class="section">
-
 <h2 class="section-title">Nos Produits</h2>
-
 <div class="grid">
-
-<div class="card">
-<h3>CMV Premixes Poultry</h3>
-<p>Formules destinées aux volailles de chair et pondeuses.</p>
+<div class="card"><h3>CMV Premixes Poultry</h3><p>Formules destinées aux volailles de chair et pondeuses.</p></div>
+<div class="card"><h3>CMV Premixes Ruminants</h3><p>Solutions pour bovins et ovins.</p></div>
+<div class="card"><h3>CMV Premixes Aquaculture</h3><p>Nutrition performante pour poissons.</p></div>
 </div>
-
-<div class="card">
-<h3>CMV Premixes Ruminants</h3>
-<p>Solutions pour bovins et ovins.</p>
-</div>
-
-<div class="card">
-<h3>CMV Premixes Aquaculture</h3>
-<p>Nutrition performante pour poissons.</p>
-</div>
-
-</div>
-
 </section>
 
 <section class="section">
-
 <h2 class="section-title">Témoignage</h2>
-
 <div class="card">
-
-<p>
-"From Vetam's humble beginnings to the present day, I have had the privilege to accompany the development of the animal nutrition market."
-</p>
-
+<p>"From Vetam's humble beginnings to the present day, I have had the privilege to accompany the development of the animal nutrition market."</p>
 <br>
-
 <strong>DR. ABDESSEMED HALIM</strong>
-
 <p>Key Account Manager</p>
-
 </div>
-
 </section>
 
 <section class="section">
-
-<h2 class="section-title">
-Pourquoi Choisir VETAM ?
-</h2>
-
+<h2 class="section-title">Pourquoi Choisir VETAM ?</h2>
 <div class="grid">
-
-<div class="card">
-<h3>✅ Depuis 1995</h3>
-<p>
-Plus de 30 ans d'expérience dans la nutrition animale.
-</p>
+<div class="card"><h3>✅ Depuis 1995</h3><p>Plus de 30 ans d'expérience dans la nutrition animale.</p></div>
+<div class="card"><h3>✅ Innovation</h3><p>Solutions nutritionnelles innovantes adaptées aux besoins du marché.</p></div>
+<div class="card"><h3>✅ Qualité Premium</h3><p>Prémixes CMV de haute qualité respectant les standards internationaux.</p></div>
+<div class="card"><h3>✅ Assistance Technique</h3><p>Accompagnement personnalisé et support continu aux professionnels.</p></div>
 </div>
-
-<div class="card">
-<h3>✅ Innovation</h3>
-<p>
-Solutions nutritionnelles innovantes adaptées aux besoins du marché.
-</p>
-</div>
-
-<div class="card">
-<h3>✅ Qualité Premium</h3>
-<p>
-Prémixes CMV de haute qualité respectant les standards internationaux.
-</p>
-</div>
-
-<div class="card">
-<h3>✅ Assistance Technique</h3>
-<p>
-Accompagnement personnalisé et support continu aux professionnels.
-</p>
-</div>
-
-</div>
-
 </section>
 
 <section id="contact" class="section">
-
 <h2 class="section-title">Contact</h2>
-
 <div class="contact">
-
 <p>📧 vetam@vetam.dz</p>
-
 <p>📞 +213 44 765 858</p>
-
-<p>
-📍 Mechtat Bourioune S4 GP88, Bazer Sakhra,
-El Eulma 19600, Algérie
-</p>
-
-<p>
-📘 Facebook :
-https://www.facebook.com/vetamsanteetnutritionanimale
-</p>
-
+<p>📍 Mechtat Bourioune S4 GP88, Bazer Sakhra, El Eulma 19600, Algérie</p>
+<p>📘 Facebook : https://www.facebook.com/vetamsanteetnutritionanimale</p>
 </div>
-
 </section>
 
 <footer>
-
 <h2>VETAM</h2>
-
 <p>Animal Nutrition Solutions Since 1995</p>
-
 <p>© 2026 VETAM. All Rights Reserved.</p>
-
 </footer>
 
-<a class="whatsapp" href="https://wa.me/21344765858">💬</a>
+<a class="whatsapp" href="https://wa.me/21344765858" aria-label="WhatsApp">💬</a>
 
 </body>
 </html>
