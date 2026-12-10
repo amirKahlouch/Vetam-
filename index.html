@@ -24,17 +24,15 @@ line-height:1.6;
 }
 
 header{
-position:absolute;
-top:0;
-left:0;
+position:relative;
 width:100%;
-background:transparent;
-box-shadow:none;
-z-index:999;
-padding:15px 8%;
+background:#fff;
+padding:10px 8%;
 display:flex;
 justify-content:space-between;
 align-items:center;
+box-shadow:0 2px 15px rgba(0,0,0,.08);
+z-index:10;
 }
 
 .logo img{
@@ -49,63 +47,59 @@ align-items:center;
 }
 
 nav a{
-color:white;
+color:#334155;
 text-decoration:none;
 margin-left:25px;
 font-weight:700;
-text-shadow:0 2px 8px rgba(0,0,0,.35);
 }
 
-.hero{
-height:100vh;
-min-height:620px;
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero1.jpg.jpg') center/cover no-repeat;
-display:flex;
-flex-direction:column;
-justify-content:center;
-align-items:center;
-color:white;
-text-align:center;
-padding:140px 20px 80px;
-animation:slider 18s infinite;
-}
-
-.hero-content{
-max-width:1100px;
+.slider{
 width:100%;
-display:flex;
-flex-direction:column;
-align-items:center;
+height:500px;
+overflow:hidden;
+background:#e2e8f0;
 }
 
-.hero h1{
-font-size:clamp(2.5rem,5vw,4.5rem);
-line-height:1.15;
-margin-bottom:30px;
-text-shadow:0 3px 12px rgba(0,0,0,.4);
-}
-
-.hero-year{
+.slider img{
+width:100%;
+height:100%;
+object-fit:cover;
 display:block;
-font-size:clamp(3.5rem,7vw,5.5rem);
-margin-top:12px;
 }
 
-.hero p{
+.hero-text{
+background:#fff;
+text-align:center;
+padding:55px 20px 65px;
+}
+
+.hero-text h1{
+font-size:clamp(2.2rem,5vw,4rem);
+line-height:1.2;
+margin-bottom:20px;
+color:#1e293b;
+}
+
+.hero-text h1 span{
+display:block;
+color:#0284c7;
+margin-top:8px;
+}
+
+.hero-text p{
 max-width:900px;
+margin:0 auto;
 font-size:1.2rem;
-text-shadow:0 2px 8px rgba(0,0,0,.45);
+color:#475569;
 }
 
 .btn{
 display:inline-block;
-margin-top:30px;
+margin-top:25px;
 padding:15px 35px;
 border-radius:50px;
-background:white;
-color:#0284c7;
+background:#0284c7;
+color:white;
 font-weight:bold;
 text-decoration:none;
 transition:.3s;
@@ -113,7 +107,6 @@ transition:.3s;
 
 .btn:hover{
 background:#0f172a;
-color:white;
 }
 
 .section{
@@ -171,9 +164,9 @@ display:grid;
 grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
 gap:20px;
 padding:0 8%;
-margin-top:-40px;
+margin-top:25px;
 position:relative;
-z-index:10;
+z-index:1;
 }
 
 .stat{
@@ -237,7 +230,7 @@ height:65px;
 nav{
 flex-wrap:wrap;
 justify-content:center;
-gap:10px;
+gap:8px;
 }
 
 nav a{
@@ -246,21 +239,20 @@ padding:5px 8px;
 font-size:.9rem;
 }
 
-.hero{
-height:100svh;
-min-height:560px;
-padding:130px 20px 50px;
+.slider{
+height: min(60vw, 360px);
+min-height:220px;
 }
 
-.hero h1{
+.hero-text{
+padding:40px 20px 50px;
+}
+
+.hero-text h1{
 font-size:2.2rem;
 }
 
-.hero-year{
-font-size:3.5rem;
-}
-
-.hero p{
+.hero-text p{
 font-size:1rem;
 }
 
@@ -272,24 +264,6 @@ padding:60px 20px;
 padding:0 20px;
 }
 }
-
-@keyframes slider{
-0%,30%{
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero1.jpg.jpg') center/cover no-repeat;
-}
-35%,65%{
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero2.jpg.jpg') center/cover no-repeat;
-}
-70%,100%{
-background:
-linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
-url('hero3.jpg.jpg') center/cover no-repeat;
-}
-}
 </style>
 </head>
 
@@ -299,7 +273,6 @@ url('hero3.jpg.jpg') center/cover no-repeat;
 <div class="logo">
 <img src="logo.png" alt="VETAM">
 </div>
-
 <nav>
 <a href="#about">About</a>
 <a href="#services">Services</a>
@@ -308,12 +281,14 @@ url('hero3.jpg.jpg') center/cover no-repeat;
 </nav>
 </header>
 
-<section class="hero">
-<div class="hero-content">
-<h1>Leader en Nutrition Animale <span class="hero-year">Depuis 1995</span></h1>
+<section class="slider" aria-label="Galerie photos VETAM">
+<img id="slide" src="hero1.jpg.jpg" alt="VETAM - nutrition animale">
+</section>
+
+<section class="hero-text">
+<h1>Leader en Nutrition Animale <span>Depuis 1995</span></h1>
 <p>Solutions nutritionnelles innovantes, prémixes CMV de haute qualité et assistance technique spécialisée.</p>
 <a href="#contact" class="btn">Nous Contacter</a>
-</div>
 </section>
 
 <div class="stats">
@@ -398,6 +373,21 @@ url('hero3.jpg.jpg') center/cover no-repeat;
 </footer>
 
 <a class="whatsapp" href="https://wa.me/21344765858" aria-label="WhatsApp">💬</a>
+
+<script>
+const images = [
+  'hero1.jpg.jpg',
+  'hero2.jpg.jpg',
+  'hero3.jpg.jpg'
+];
+
+let current = 0;
+
+setInterval(() => {
+  current = (current + 1) % images.length;
+  document.getElementById('slide').src = images[current];
+}, 4000);
+</script>
 
 </body>
 </html>
