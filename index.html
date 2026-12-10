@@ -25,15 +25,17 @@ line-height:1.6;
 }
 
 header{
-position:sticky;
+position:absolute;
 top:0;
-background:#fff;
+left:0;
+width:100%;
+background:transparent;
+box-shadow:none;
+z-index:999;
 padding:15px 8%;
 display:flex;
 justify-content:space-between;
 align-items:center;
-box-shadow:0 2px 15px rgba(0,0,0,.08);
-z-index:1000;
 }
 
 .logo{
@@ -42,29 +44,34 @@ font-weight:800;
 color:#0ea5e9;
 }
 
+.logo img{
+height:90px;
+}
+
 nav a{
+color:white;
 text-decoration:none;
-margin-left:20px;
-font-weight:600;
-color:#334155;
+margin-left:25px;
+font-weight:700;
 }
 
 .hero{
-min-height:500px;
+height:100vh;
+background:
+linear-gradient(
+rgba(0,0,0,.45),
+rgba(0,0,0,.45)
+),
+url('hero1.jpg');
+background-size:cover;
+background-position:center;
 display:flex;
 flex-direction:column;
 justify-content:center;
 align-items:center;
-text-align:center;
 color:white;
-margin-top:0;
-padding:80px 20px 20px;
-background-image:
-linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url('hero1.jpg.jpg');
-background-size:cover;
-background-position:center;
-animation:slider 15s infinite;
+text-align:center;
+animation:slider 18s infinite;
 }
 
 .hero h1{
@@ -226,21 +233,21 @@ padding:60px 20px;
 
 @keyframes slider{
 0%,30%{
-background-image:
-linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url('hero1.jpg.jpg');
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('hero1.jpg') center/cover;
 }
 
 35%,65%{
-background-image:
-linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url('hero2.jpg.jpg');
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('hero2.jpg') center/cover;
 }
 
 70%,100%{
-background-image:
-linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url('hero3.jpg.jpg');
+background:
+linear-gradient(rgba(0,0,0,.45),rgba(0,0,0,.45)),
+url('hero3.jpg') center/cover;
 }
 }
 </style>
@@ -251,7 +258,7 @@ url('hero3.jpg.jpg');
 <header>
 
 <div class="logo">
-<img src="logo.png" alt="VETAM" style="height:120px;">
+<img src="logo.png" alt="VETAM">
 </div>
 
 <nav>
