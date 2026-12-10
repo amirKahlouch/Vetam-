@@ -50,14 +50,20 @@ color:#334155;
 }
 
 .hero{
-background:
+height:80vh;
+display:flex;
+flex-direction:column;
+justify-content:center;
+align-items:center;
+text-align:center;
+color:white;
+padding:20px;
+background-image:
 linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
-url('building.jpg.png');
+url('hero1.jpg.jpg');
 background-size:cover;
 background-position:center;
-color:white;
-text-align:center;
-padding:140px 20px;
+animation:slider 20s infinite;
 }
 
 .hero h1{
@@ -206,6 +212,8 @@ justify-content:center;
 }
 
 .hero{
+min-height:80vh;
+height:auto;
 padding:90px 20px;
 }
 
@@ -213,6 +221,32 @@ padding:90px 20px;
 padding:60px 20px;
 }
 
+}
+
+@keyframes slider{
+0%,20%{
+background-image:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('hero1.jpg.jpg');
+}
+
+25%,45%{
+background-image:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('hero2.jpg.jpg');
+}
+
+50%,70%{
+background-image:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('hero3.jpg.jpg');
+}
+
+75%,100%{
+background-image:
+linear-gradient(rgba(0,0,0,.5),rgba(0,0,0,.5)),
+url('hero4.jpg.jpg');
+}
 }
 </style>
 </head>
