@@ -1,700 +1,216 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>VETAM - Nutrition Animale</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;800&display=swap" rel="stylesheet">
-  <style>
-    :root {
-      --green: #14532d;
-      --green-dark: #0f3d21;
-      --gold: #eab308;
-      --background: #f4f6f5;
-      --white: #ffffff;
-      --text: #111827;
-      --muted: #6b7280;
-      --border: #e5e7eb;
-      --success: #16a34a;
-    }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
 
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+<title>VETAM DZ | Animalerie & Nutrition Animale</title>
 
-    body {
-      font-family: "Inter", sans-serif;
-      background: var(--background);
-      color: var(--text);
-    }
+<style>
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Arial,sans-serif;
+}
 
-    .announcement {
-      background: var(--green-dark);
-      color: white;
-      text-align: center;
-      font-size: 13px;
-      padding: 8px 16px;
-    }
+body{
+background:#f8fafc;
+color:#222;
+}
 
-    header {
-      position: sticky;
-      top: 0;
-      z-index: 20;
-      background: var(--white);
-      border-bottom: 1px solid var(--border);
-    }
+header{
+background:#16a34a;
+padding:20px;
+display:flex;
+justify-content:space-between;
+align-items:center;
+}
 
-    .header-inner {
-      max-width: 1200px;
-      margin: auto;
-      min-height: 76px;
-      padding: 12px 16px;
-      display: flex;
-      align-items: center;
-      gap: 16px;
-    }
+.logo{
+font-size:28px;
+font-weight:bold;
+color:white;
+}
 
-    .brand {
-      color: var(--green);
-      text-decoration: none;
-      font-size: 26px;
-      font-weight: 800;
-      white-space: nowrap;
-    }
+nav a{
+color:white;
+text-decoration:none;
+margin-left:20px;
+}
 
-    .brand span {
-      display: block;
-      color: var(--muted);
-      font-size: 11px;
-      letter-spacing: 1px;
-    }
+.hero{
+padding:100px 20px;
+text-align:center;
+background:linear-gradient(135deg,#16a34a,#0ea5a4);
+color:white;
+}
 
-    .search {
-      flex: 1;
-      max-width: 460px;
-    }
+.hero h1{
+font-size:55px;
+margin-bottom:20px;
+}
 
-    .search input,
-    .form-grid input,
-    .form-grid select {
-      width: 100%;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 11px 13px;
-      font: inherit;
-      outline: none;
-    }
+.hero p{
+font-size:20px;
+max-width:700px;
+margin:auto;
+}
 
-    .search input:focus,
-    .form-grid input:focus,
-    .form-grid select:focus {
-      border-color: var(--green);
-    }
+.btn{
+display:inline-block;
+padding:14px 30px;
+background:white;
+color:#16a34a;
+text-decoration:none;
+border-radius:40px;
+margin-top:25px;
+font-weight:bold;
+}
 
-    .hero {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
+.section{
+padding:80px 20px;
+max-width:1200px;
+margin:auto;
+}
 
-    .hero-inner {
-      min-height: 260px;
-      border-radius: 18px;
-      display: flex;
-      align-items: center;
-      padding: 40px;
-      color: white;
-      background:
-        linear-gradient(90deg, rgba(15,61,33,.96), rgba(20,83,45,.78)),
-        url("https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=1600&q=80")
-        center/cover;
-    }
+.section h2{
+text-align:center;
+margin-bottom:40px;
+font-size:36px;
+}
 
-    .hero-content { max-width: 650px; }
+.grid{
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+gap:25px;
+}
 
-    .hero h1 {
-      font-size: clamp(30px, 5vw, 48px);
-      line-height: 1.1;
-    }
+.card{
+background:white;
+padding:25px;
+border-radius:16px;
+box-shadow:0 5px 15px rgba(0,0,0,.1);
+text-align:center;
+}
 
-    .hero p {
-      margin-top: 16px;
-      color: #edf5ef;
-      line-height: 1.7;
-    }
-
-    .categories,
-    .container {
-      max-width: 1200px;
-      margin: 20px auto 0;
-      padding: 0 16px;
-    }
-
-    .categories {
-      display: flex;
-      gap: 8px;
-      overflow-x: auto;
-    }
-
-    .category {
-      border: 1px solid var(--border);
-      background: var(--white);
-      border-radius: 999px;
-      padding: 9px 16px;
-      cursor: pointer;
-      font: inherit;
-      font-weight: 700;
-      white-space: nowrap;
-    }
-
-    .category.active {
-      background: var(--green);
-      border-color: var(--green);
-      color: white;
-    }
-
-    .container { margin-bottom: 50px; }
-
-    .grid {
-      display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
-      gap: 18px;
-    }
-
-    .card {
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 12px;
-      overflow: hidden;
-      display: flex;
-      flex-direction: column;
-      transition: .2s;
-    }
-
-    .card:hover {
-      transform: translateY(-3px);
-      box-shadow: 0 10px 24px rgba(0,0,0,.07);
-    }
-
-    .card-image {
-      height: 190px;
-      object-fit: cover;
-      width: 100%;
-      background: #eef2ef;
-    }
-
-    .card-body {
-      padding: 16px;
-      display: flex;
-      flex-direction: column;
-      flex: 1;
-      gap: 8px;
-    }
-
-    .category-label {
-      color: var(--green);
-      font-size: 12px;
-      font-weight: 800;
-      text-transform: uppercase;
-    }
-
-    .card h3 { font-size: 17px; }
-
-    .card-description {
-      flex: 1;
-      color: var(--muted);
-      font-size: 13px;
-      line-height: 1.6;
-    }
-
-    .price-row {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      margin-top: 8px;
-    }
-
-    .price {
-      color: var(--green);
-      font-size: 18px;
-      font-weight: 800;
-    }
-
-    .unit {
-      color: var(--muted);
-      font-size: 12px;
-    }
-
-    button {
-      font-family: inherit;
-    }
-
-    .order-button {
-      border: none;
-      border-radius: 9px;
-      background: var(--green);
-      color: white;
-      width: 100%;
-      margin-top: 10px;
-      padding: 11px;
-      cursor: pointer;
-      font-weight: 800;
-    }
-
-    .order-button:hover { background: var(--green-dark); }
-
-    .modal {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,.55);
-      display: none;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 100;
-    }
-
-    .modal.open { display: flex; }
-
-    .modal-card {
-      width: 100%;
-      max-width: 530px;
-      max-height: 92vh;
-      overflow-y: auto;
-      background: white;
-      border-radius: 16px;
-      padding: 20px;
-    }
-
-    .modal-header {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      border-bottom: 1px solid var(--border);
-      padding-bottom: 12px;
-      margin-bottom: 16px;
-    }
-
-    .close {
-      border: none;
-      background: #f3f4f6;
-      border-radius: 50%;
-      width: 34px;
-      height: 34px;
-      cursor: pointer;
-      font-size: 18px;
-    }
-
-    .selected {
-      display: flex;
-      align-items: center;
-      gap: 12px;
-      background: #f0fdf4;
-      border: 1px solid #bbf7d0;
-      border-radius: 10px;
-      padding: 12px;
-      margin-bottom: 14px;
-    }
-
-    .selected img {
-      width: 68px;
-      height: 68px;
-      object-fit: cover;
-      border-radius: 8px;
-    }
-
-    .form-grid {
-      display: grid;
-      grid-template-columns: 1fr 1fr;
-      gap: 10px;
-    }
-
-    .form-group {
-      margin-bottom: 12px;
-    }
-
-    .form-group label {
-      display: block;
-      font-size: 13px;
-      font-weight: 800;
-      margin-bottom: 5px;
-    }
-
-    .summary {
-      background: #f9fafb;
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px;
-      margin: 14px 0;
-      font-size: 14px;
-    }
-
-    .summary-row,
-    .summary-total {
-      display: flex;
-      justify-content: space-between;
-      margin-bottom: 7px;
-    }
-
-    .summary-total {
-      border-top: 1px dashed var(--border);
-      padding-top: 8px;
-      font-size: 17px;
-      font-weight: 800;
-      color: var(--green);
-    }
-
-    .submit {
-      background: var(--gold);
-      border: none;
-      border-radius: 9px;
-      width: 100%;
-      padding: 13px;
-      font-weight: 800;
-      cursor: pointer;
-    }
-
-    .success {
-      display: none;
-      margin-top: 12px;
-      background: #dcfce7;
-      color: #14532d;
-      border: 1px solid #86efac;
-      border-radius: 9px;
-      padding: 12px;
-      text-align: center;
-      font-weight: 700;
-    }
-
-    @media (max-width: 700px) {
-      .header-inner { flex-wrap: wrap; }
-      .brand { width: 100%; }
-      .search { max-width: none; }
-      .hero-inner { padding: 28px 20px; }
-      .form-grid { grid-template-columns: 1fr; }
-    }
-  </style>
+footer{
+background:#111827;
+color:white;
+text-align:center;
+padding:40px;
+margin-top:50px;
+}
+</style>
 </head>
+
 <body>
-  <div class="announcement">
-    Livraison rapide • Paiement à la livraison • Conseil technique pour l'élevage
-  </div>
 
-  <header>
-    <div class="header-inner">
-<a class="brand" href="#">
-  <img src="logo.png" alt="VETAM" style="height:62px">
+<header>
+<div class="logo">VETAM DZ</div>
+
+<nav>
+<a href="#">Accueil</a>
+<a href="#">Produits</a>
+<a href="#">Catégories</a>
+<a href="#">Contact</a>
+</nav>
+</header>
+
+<section class="hero">
+<h1>Tout pour vos animaux</h1>
+
+<p>
+Produits vétérinaires, alimentation premium,
+accessoires et nutrition animale en Algérie.
+</p>
+
+<a href="#" class="btn">
+Découvrir nos produits
 </a>
-      <div class="search">
-        <input id="search" type="search"
-          placeholder="Rechercher un produit, une vitamine ou un complément..." />
-      </div>
-    </div>
-  </header>
+</section>
 
-  <section class="hero">
-    <div class="hero-inner">
-      <div class="hero-content">
-        <h1>Nutrition performante pour vos élevages</h1>
-        <p>
-          Prémixes, compléments vitaminés et solutions nutritionnelles
-          pour volailles, ruminants et aquaculture.
-        </p>
-      </div>
-    </div>
-  </section>
+<section class="section">
 
-  <div class="categories" id="categories">
-    <button class="category active" data-category="Tous">Tous</button>
-    <button class="category" data-category="Volailles">Volailles</button>
-    <button class="category" data-category="Ruminants">Ruminants</button>
-    <button class="category" data-category="Aquaculture">Aquaculture</button>
-  </div>
+<h2>Nos Catégories</h2>
 
-  <main class="container">
-    <div class="grid" id="products"></div>
-  </main>
+<div class="grid">
 
-  <div class="modal" id="modal">
-    <div class="modal-card">
-      <div class="modal-header">
-        <h2>Confirmer la commande</h2>
-        <button class="close" id="close" type="button">&times;</button>
-      </div>
+<div class="card">
+<h3>🐶 Chiens</h3>
+<p>Croquettes, jouets, soins.</p>
+</div>
 
-      <div class="selected" id="selected"></div>
+<div class="card">
+<h3>🐱 Chats</h3>
+<p>Alimentation et accessoires.</p>
+</div>
 
-      <form id="orderForm">
-        <div class="form-grid">
-          <div class="form-group">
-            <label>Nom complet *</label>
-            <input id="name" required placeholder="Votre nom" />
-          </div>
+<div class="card">
+<h3>🏥 Produits vétérinaires</h3>
+<p>Santé et bien-être.</p>
+</div>
 
-          <div class="form-group">
-            <label>Téléphone *</label>
-            <input id="phone" type="tel" required placeholder="05 / 06 / 07..." />
-          </div>
+<div class="card">
+<h3>🦜 Oiseaux</h3>
+<p>Nourriture et équipements.</p>
+</div>
 
-          <div class="form-group">
-            <label>Wilaya *</label>
-            <select id="wilaya" required></select>
-          </div>
+</div>
 
-          <div class="form-group">
-            <label>Commune / Adresse *</label>
-            <input id="address" required placeholder="Commune ou ferme" />
-          </div>
+</section>
 
-          <div class="form-group">
-            <label>Quantité</label>
-            <input id="quantity" type="number" min="1" value="1" required />
-          </div>
+<section class="section">
 
-          <div class="form-group">
-            <label>Livraison</label>
-            <select id="delivery">
-              <option value="domicile">À domicile / ferme</option>
-              <option value="bureau">Agnece de livraison</option>
-            </select>
-          </div>
-        </div>
+<h2>Pourquoi choisir VETAM ?</h2>
 
-        <div class="summary">
-          <div class="summary-row">
-            <span>Produits</span>
-            <strong id="itemsTotal">0 DA</strong>
-          </div>
-          <div class="summary-row">
-            <span>Livraison</span>
-            <strong id="shipping">0 DA</strong>
-          </div>
-          <div class="summary-total">
-            <span>Total</span>
-            <span id="grandTotal">0 DA</span>
-          </div>
-        </div>
+<div class="grid">
 
-        <button class="submit" type="submit">
-          Confirmer la commande - Paiement à la livraison
-        </button>
+<div class="card">
+✅ Produits authentiques
+</div>
 
-        <div class="success" id="success">
-          Votre demande a été enregistrée avec succès.
-        </div>
-      </form>
-    </div>
-  </div>
+<div class="card">
+🚚 Livraison nationale
+</div>
 
-  <script>
-    const wilayas = [
-      ["16 - Alger", 500],
-      ["09 - Blida", 550],
-      ["19 - Sétif", 600],
-      ["25 - Constantine", 650],
-      ["31 - Oran", 700],
-      ["35 - Boumerdès", 600],
-      ["Autres wilayas", 850]
-    ];
+<div class="card">
+💬 Support client
+</div>
 
-    const products = [
-      {
-        id: 1,
-        name: "Prémix poulets de chair",
-        category: "Volailles",
-        price: 4200,
-        unit: "Sac 25 kg",
-        description: "Formulation équilibrée pour soutenir la croissance et l'efficacité alimentaire.",
-        image: "https://images.unsplash.com/photo-1548550023-2bdb3c5beed7?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 2,
-        name: "Prémix poules pondeuses",
-        category: "Volailles",
-        price: 4500,
-        unit: "Sac 25 kg",
-        description: "Apport équilibré en calcium et minéraux pour soutenir la ponte.",
-        image: "https://images.unsplash.com/photo-1569060853866-9b1b0a75ba52?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 3,
-        name: "Complément vitamines AD3E",
-        category: "Volailles",
-        price: 1850,
-        unit: "Bidon 1 L",
-        description: "Solution vitaminée destinée à soutenir l'immunité et la récupération.",
-        image: "https://images.unsplash.com/photo-1584308666744-24d5c474f2ae?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 4,
-        name: "Complément ruminants",
-        category: "Ruminants",
-        price: 3900,
-        unit: "Sac 25 kg",
-        description: "Complément nutritionnel pour soutenir les besoins des élevages bovins.",
-        image: "https://images.unsplash.com/photo-1500595046743-cd271d694d30?auto=format&fit=crop&w=700&q=80"
-      },
-      {
-        id: 5,
-        name: "Complément aquaculture",
-        category: "Aquaculture",
-        price: 2800,
-        unit: "Sac 20 kg",
-        description: "Complément adapté aux besoins nutritionnels des élevages aquatiques.",
-        image: "https://images.unsplash.com/photo-1535591273668-578e31182c4f?auto=format&fit=crop&w=700&q=80"
-      }
-    ];
+<div class="card">
+🔒 Paiement sécurisé
+</div>
 
-    let selectedProduct = null;
-    let selectedCategory = "Tous";
+</div>
 
-    const grid = document.getElementById("products");
-    const search = document.getElementById("search");
-    const modal = document.getElementById("modal");
-    const wilayaSelect = document.getElementById("wilaya");
+</section>
 
-    wilayas.forEach((wilaya, index) => {
-      const option = document.createElement("option");
-      option.value = index;
-      option.textContent = `${wilaya[0]} - ${wilaya[1]} DA`;
-      wilayaSelect.appendChild(option);
-    });
+<section class="hero">
 
-    function renderProducts() {
-      const query = search.value.toLowerCase().trim();
+<h2>Besoin d'aide ?</h2>
 
-      const filtered = products.filter(product => {
-        const categoryMatch =
-          selectedCategory === "Tous" ||
-          product.category === selectedCategory;
+<p>Contactez-nous directement sur WhatsApp.</p>
 
-        const searchMatch =
-          product.name.toLowerCase().includes(query) ||
-          product.description.toLowerCase().includes(query) ||
-          product.category.toLowerCase().includes(query);
+<a href="https://wa.me/213000000000" class="btn">
+WhatsApp
+</a>
 
-        return categoryMatch && searchMatch;
-      });
+</section>
 
-      if (!filtered.length) {
-        grid.innerHTML =
-          '<p style="grid-column:1/-1;text-align:center;color:#6b7280;padding:30px">' +
-          "Aucun produit trouvé.</p>";
-        return;
-      }
+<footer>
 
-      grid.innerHTML = filtered.map(product => `
-        <article class="card">
-          <img class="card-image" src="${product.image}" alt="${product.name}"
-            onerror="this.src='https://placehold.co/700x500/14532d/ffffff?text=VETAM'">
-          <div class="card-body">
-            <span class="category-label">${product.category}</span>
-            <h3>${product.name}</h3>
-            <p class="card-description">${product.description}</p>
-            <div class="price-row">
-              <strong class="price">${product.price.toLocaleString()} DA</strong>
-              <span class="unit">${product.unit}</span>
-            </div>
-            <button class="order-button" onclick="openOrder(${product.id})">
-              Commander
-            </button>
-          </div>
-        </article>
-      `).join("");
-    }
+<h3>VETAM DZ</h3>
 
-    document.querySelectorAll(".category").forEach(button => {
-      button.addEventListener("click", () => {
-        document.querySelectorAll(".category").forEach(item =>
-          item.classList.remove("active")
-        );
-        button.classList.add("active");
-        selectedCategory = button.dataset.category;
-        renderProducts();
-      });
-    });
+<p>
+Animalerie & Nutrition Animale
+</p>
 
-    search.addEventListener("input", renderProducts);
+<p>
+Livraison dans toute l'Algérie
+</p>
 
-    window.openOrder = function(id) {
-      selectedProduct = products.find(product => product.id === id);
-      document.getElementById("selected").innerHTML = `
-        <img src="${selectedProduct.image}" alt="${selectedProduct.name}">
-        <div>
-          <strong>${selectedProduct.name}</strong>
-          <div style="font-size:13px;color:#6b7280">
-            ${selectedProduct.unit} - ${selectedProduct.price.toLocaleString()} DA
-          </div>
-        </div>
-      `;
-      document.getElementById("quantity").value = 1;
-      document.getElementById("success").style.display = "none";
-      updateTotals();
-      modal.classList.add("open");
-    };
+</footer>
 
-    function updateTotals() {
-      if (!selectedProduct) return;
-
-      const quantity = Math.max(
-        1,
-        parseInt(document.getElementById("quantity").value || "1", 10)
-      );
-      const wilayaIndex = Number(wilayaSelect.value || 0);
-      let shipping = wilayas[wilayaIndex][1];
-
-      if (document.getElementById("delivery").value === "bureau") {
-        shipping = Math.max(300, shipping - 150);
-      }
-
-      const items = selectedProduct.price * quantity;
-      const total = items + shipping;
-
-      document.getElementById("itemsTotal").textContent =
-        `${items.toLocaleString()} DA`;
-      document.getElementById("shipping").textContent =
-        `${shipping.toLocaleString()} DA`;
-      document.getElementById("grandTotal").textContent =
-        `${total.toLocaleString()} DA`;
-    }
-
-    document.getElementById("quantity").addEventListener("input", updateTotals);
-    wilayaSelect.addEventListener("change", updateTotals);
-    document.getElementById("delivery").addEventListener("change", updateTotals);
-
-    document.getElementById("close").addEventListener("click", () =>
-      modal.classList.remove("open")
-    );
-
-    modal.addEventListener("click", event => {
-      if (event.target === modal) modal.classList.remove("open");
-    });
-
-    document.getElementById("orderForm").addEventListener("submit", event => {
-      event.preventEvent;
-
-      event.preventDefault();
-
-      const orders = JSON.parse(localStorage.getItem("vetamOrders") || "[]");
-      orders.unshift({
-        id: "VTM-" + Date.now(),
-        date: new Date().toLocaleString("fr-DZ"),
-        customer: document.getElementById("name").value,
-        phone: document.getElementById("phone").value,
-        wilaya: wilayas[Number(wilayaSelect.value)][0],
-        address: document.getElementById("address").value,
-        product: selectedProduct.name,
-        quantity: document.getElementById("quantity").value,
-        status: "Nouvelle"
-      });
-
-      localStorage.setItem("vetamOrders", JSON.stringify(orders));
-      document.getElementById("success").style.display = "block";
-      event.target.reset();
-      document.getElementById("quantity").value = 1;
-      updateTotals();
-    });
-
-    renderProducts();
-  </script>
 </body>
 </html>
